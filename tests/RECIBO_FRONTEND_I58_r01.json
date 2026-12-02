@@ -1,0 +1,113 @@
+{
+  "schema": "cartovisor.frontend.cut.receipt/1.0",
+  "cut": "I58_r01",
+  "base_frontend": "v11",
+  "base_code_sha256": "8e168fa5e59cad4eabfb8f97526f48378388acacd4d86277fe41d9531b0bf4e2",
+  "new_frontend_version": "Cartovisor v12 (sin git; code_sha256 = sha256(json.dumps(codigo, sort_keys=True).encode()) del listado en tests/MANIFIESTO_CONSUMO.json)",
+  "new_zip_sha256": "ver ficha (el ZIP no puede contener su propia huella)",
+  "new_code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+  "code_hash_algorithm": "sha256(json.dumps(codigo, sort_keys=True).encode()) [separadores por defecto]",
+  "new_config_sha256": "c274c81a1791e80d57b189f6ec465c281f8a4e385f8289cc5cdc13d9dcdf318a",
+  "received_package_hashes": {
+    "entrega_i58": "7a46f92b88c60261f07eddb78314fe77de21cf1aee0985aca062a0c3de126646",
+    "entrega_i54": "5b8d1b4c631ffd5351084fce545fcc57794a65e65e5beabff9e15a73fa925704",
+    "entrega_i55": "66c2d4ab49823effabb8eb87ba0c704f3339d37a8c8dc9957293d5ccf2453f53",
+    "entrega_i56": "64b4f51f38446fac91b9e6757b820957c93c2e4438227757ddc4e24e0be04bde",
+    "entrega_i57": "bf8e18ce427ee51453f8cab05d7b72a39451642b7c6d93b332e186f776dd1771"
+  },
+  "implemented_blocks": [
+    "A: integridad de I58 e I54–I57 en cada corrida (966 archivos con SHA-256 y bytes del manifiesto; ZIP con hash de config); 385 archivos de I37/I39/I40/I42/I43 iguales byte a byte a I54 (no se reemplazó data/); consulta por función de CASOS_NATIVOS_DSM (HEM ausente y agua WBM incluidos) y CASOS_NATIVOS_I43; mensajes del log cambiados a «consulta por función»",
+    "B1: sección nueva conteos.py (familias I44/I46/I53 de I54): seguridad (aperturas robo a transeúnte), agua (reportes únicos de encharcamiento; folios como sensibilidad), DENUE (tres ediciones); tres soportes separados; balance registrado/cartografiado/sin asignar de BALANCES_PARA_FRONTEND; SIN_ASIGNACION nunca se dibuja; fila ausente = gris, no cero; aviso de abril 2023 en mes y anual; 488 sin coordenada; uniones por (dataset, period, support, unit_id) ↔ properties.cvegeo como texto",
+    "Lenguaje sencillo en todo el visor (sin quitar advertencias de contrato): panel agrupado por temas, nombres de secciones cotidianos, términos técnicos entre paréntesis, ficha «¿Qué hay en este punto?», Infórmate con fuentes completas y glosario"
+  ],
+  "frontend_presentation_choices": [
+    "Conteos: escala lineal 0 → percentil 95 de la vista; valores mayores saturan al color más oscuro; el clic da el valor exacto. Paleta azul del visor (el contrato I46 no fija escala). No es clasificación ni umbral.",
+    "Conteos: geometría AGEB simplificada ≈20 m y coordenadas a 5 decimales solo para dibujar; la consulta usa la geometría original.",
+    "Conteos: nombre de alcaldía mostrado por coincidencia exacta de clave (cvegeo[:5]) con ALCALDIAS_REFERENCIA de I44; no se une por etiqueta."
+  ],
+  "automated_runs": [
+    {
+      "run_id": "20261127T225346Z_bd59eec3",
+      "status": "failed_or_incomplete",
+      "returncode": 1,
+      "start_utc": "2026-11-27T22:53:46.779284+00:00",
+      "end_utc": "2026-11-27T23:01:32.541421+00:00",
+      "code_sha256": "956a9d758e473857afb3c6cc4225f543a395559f018b0e16671e645d1449d3b2",
+      "config_sha256": "c274c81a1791e80d57b189f6ec465c281f8a4e385f8289cc5cdc13d9dcdf318a",
+      "log_sha256": "f1c13c4fd3aa7042729884a32082ceb71e81835044d350bb348021dccffdd3a6",
+      "recibo": "tests/corridas/20261127T225346Z_bd59eec3/RECIBO_CORRIDA.json",
+      "resultado": "Resultado: 13 OK, 1 fallas · 464s"
+    },
+    {
+      "run_id": "20261127T231843Z_cbee976c",
+      "status": "completed",
+      "returncode": 0,
+      "start_utc": "2026-11-27T23:18:43.975324+00:00",
+      "end_utc": "2026-11-27T23:26:30.230633+00:00",
+      "code_sha256": "fc4cbf5ae72ec98c159e2acfa648b543d83354f2ddac82800e362385315666ac",
+      "config_sha256": "c274c81a1791e80d57b189f6ec465c281f8a4e385f8289cc5cdc13d9dcdf318a",
+      "log_sha256": "f8080f7415ab3291becba7d0b2e1e79afa78e1690c1c374f1d25da65ba7407dd",
+      "recibo": "tests/corridas/20261127T231843Z_cbee976c/RECIBO_CORRIDA.json",
+      "resultado": "Resultado: 14 OK, 0 fallas · 464s"
+    },
+    {
+      "run_id": "20261127T235930Z_1086d1fd",
+      "status": "completed",
+      "returncode": 0,
+      "start_utc": "2026-11-27T23:59:30.491831+00:00",
+      "end_utc": "2026-11-28T00:07:44.239072+00:00",
+      "code_sha256": "ff4b89fd59932b1ffc2695c128c3f884b8827311400394f1cd741612e84f935c",
+      "config_sha256": "c274c81a1791e80d57b189f6ec465c281f8a4e385f8289cc5cdc13d9dcdf318a",
+      "log_sha256": "34885586910f461fcfddaa5b456a95e075fe374feefe881f13efff432b05c2e8",
+      "recibo": "tests/corridas/20261127T235930Z_1086d1fd/RECIBO_CORRIDA.json",
+      "resultado": "Resultado: 15 OK, 0 fallas · 492s"
+    },
+    {
+      "run_id": "20261128T004456Z_106dc0ac",
+      "status": "completed",
+      "returncode": 0,
+      "start_utc": "2026-11-28T00:44:56.432163+00:00",
+      "end_utc": "2026-11-28T00:53:28.441396+00:00",
+      "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+      "config_sha256": "c274c81a1791e80d57b189f6ec465c281f8a4e385f8289cc5cdc13d9dcdf318a",
+      "log_sha256": "4dc8eb0b61b4aa8a999c779d20d74f68440c41260d3e07a913026aa1920cdf3e",
+      "recibo": "tests/corridas/20261128T004456Z_106dc0ac/RECIBO_CORRIDA.json",
+      "resultado": "Resultado: 15 OK, 0 fallas · 510s"
+    }
+  ],
+  "function_query_checks": [
+    "DSM HEM_ausente r1116_c341 y agua_WBM r475_c1447, máximo DSM r1395_c399 e Iztapalapa r926_c1226 (CASOS_NATIVOS_DSM)",
+    "I43 bilinear r89_c103 y r74_c61 con 11 valores (CASOS_NATIVOS_I43)",
+    "Conteos: consulta por función en geometría original (seguridad 2022 AGEB; agua abril 2023 alcaldías = 0 con folios)"
+  ],
+  "human_native_click_checks": [
+    "2026-11-27 18:24 (Emilio, Chrome en Mac): conteos robo a transeúnte 2022 AGEB, clic en AGEB 0901700010140 (Venustiano Carranza) = 11 aperturas; leyenda 0–13+ (máx. 99)"
+  ],
+  "desktop_review": [
+    "2026-11-27 18:24 (Emilio): mapa de conteos AGEB visible con escala percentil 95",
+    "2026-11-27 18:55 (asistente, navegador de la app de Claude en la Mac de Emilio; no es revisión humana): textos nuevos del panel y de conteos visibles, mapa con 2,431 AGEB dibujado, leyenda «robos denunciados por unidad · 13 o más = más oscuro (máx. 99)»"
+  ],
+  "mobile_review": [],
+  "pending_cases": [
+    "A02 DSM en móvil",
+    "A03 clic nativo humano en HEM ausente y agua WBM",
+    "A04 Ajusco elegido por Emilio",
+    "A06 I37 pendientes de su recibo",
+    "A07 I39 pendientes de su recibo",
+    "A08 I40 otros periodos/familias y móvil",
+    "B01–B03 revisión humana de conteos en agua, DENUE y alcaldías 2025ref",
+    "B04–B05 I51 térmico (siguiente versión)",
+    "Bloques B2/B3 (I45, I47, I49, I51) y C (I56/I57) no integrados aún",
+    "Leyenda de conteos dice «por unidad»; cambiar a «por zona» en el siguiente corte"
+  ],
+  "failed_cases": [
+    {
+      "run_id": "20261127T225346Z_bd59eec3",
+      "motivo": "NameError: faltaba import json en t_i58_bloque_a (error del front, corregido); la corrida se conserva"
+    }
+  ],
+  "historical_evidence_separate": true,
+  "scientific_eligible": false,
+  "ui_verified": false,
+  "public_release_authorized": false
+}

@@ -1,0 +1,9 @@
+data/
+.venv/
+__pycache__/
+opiniones/
+.clave_equipo
+.DS_Store
+tests/exportaciones/
+tests/capturas/
+tests/revision_pantalla/

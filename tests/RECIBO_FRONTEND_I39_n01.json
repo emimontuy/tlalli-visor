@@ -1,0 +1,109 @@
+{
+  "schema": "cartovisor.frontend.receipt/1.0",
+  "status": "automation_passed_human_review_pending",
+  "iteration": "I39",
+  "revision": "r01_n01",
+  "export_id": "exp_chirps_r01_20261126214057179",
+  "frontend_version": "Cartovisor v12 (sin git; code_sha256 = sha256(json.dumps(codigo, sort_keys=True).encode()) del listado en tests/MANIFIESTO_CONSUMO.json)",
+  "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+  "fecha": "2026-11-26",
+  "received_package_sha256": "5ca21eb3efcbcd625ccaa17a2d8cb60618a037bc238fa9c8c5fc07ac5d6ecaea",
+  "manifest_verified": true,
+  "checks": [
+    "verificar_entrega.py: OK 66 archivos",
+    "En cada arranque: SHA-256 y bytes vs MANIFIESTO, catálogo = manifiesto, QA technical_passed, banderas en false",
+    "52 TIFF: EPSG:4326, 10x13; días válidos = días esperados (28/30/31, 365) en todas las celdas",
+    "Suma de 12 meses = anual 2022 (tolerancia 0.05 mm, float32)",
+    "Abre por defecto en lluvia anual 2022; leyendas fijas de LEYENDAS.json (mensual 0-350 mm, anual 0-1500 mm); días válidos usan la rampa azul de lluvia (LEYENDAS.json no trae colores para días)",
+    "Consulta probada como función (equivale al clic; no es clic simulado en el mapa): celda original r6_c4 (2023 anual) con mm, días válidos, tamaño 0.05° y fuente; fuera de extensión detectado",
+    "Vecino más cercano (sin suavizar); NoData gris #9ca3af 'sin dato' (LEYENDAS sugiere #BDBDBD); 0 mm es valor válido",
+    "Texto visible: no es riesgo de inundación; rectángulo no es promedio CDMX; normalización n01 informada"
+  ],
+  "evidence": [
+    "tests/capturas/17_lluvia_chirps_2022_anual.png (exportación Folium sin mapa base)",
+    "tests/registro_pruebas.txt"
+  ],
+  "issues": [
+    "Color NoData del visor (#9ca3af) difiere ligeramente del sugerido (#BDBDBD); en esta corrida no hay NoData"
+  ],
+  "pending": [
+    "revisión humana escritorio (años, meses, días válidos)",
+    "mobile",
+    "meses, días válidos y clic en pantalla"
+  ],
+  "ui_verified": false,
+  "scientific_eligible": false,
+  "public_release_authorized": false,
+  "desktop_human_review": {
+    "fecha": "2026-11-26",
+    "quien": "Emilio (Chrome en Mac, localhost)",
+    "alcance": "parcial",
+    "revisado": [
+      "Abre en lluvia anual 2022 con contorno CDMX y leyenda 0-1500 mm"
+    ],
+    "corregido_tras_revision": null
+  },
+  "corridas_historicas": [
+    {
+      "texto": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26: tests/probar_visor.py 10 OK, 0 fallas, 166 ejecuciones AppTest (383 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac se cambiaron solo textos de optico.py (nombres de escenarios, orden y decimales en Auditoría); base repetida en VM: 9 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v08 (agrega I40): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 19:26: tests/probar_visor.py 11 OK, 0 fallas, 200 ejecuciones AppTest (440 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v09 (agrega I42): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 20:14: tests/probar_visor.py 12 OK, 0 fallas, 203 ejecuciones AppTest (443 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac solo cambió la presentación de la lista de Auditoría (sin ' · ' vacío); base repetida en VM: 11 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    }
+  ],
+  "corridas_codigo_v10": [
+    {
+      "version": "v10",
+      "code_sha256": "b5682e4f1ebea9f71d280d1330dc83dbc2bcdad47f61b412ab1145051fa67896",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-26 20:34 (fin − 462 s)",
+      "duracion_s": 462,
+      "fin": "2026-11-26 20:42 (encabezado del log)",
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt de esa corrida (se sobrescribe en cada corrida; el log no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración. La hora 20:51 que se anotó antes fue cuando se registró el resultado.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corridas_codigo_anteriores": [
+    {
+      "version": "v11",
+      "code_sha256": "8e168fa5e59cad4eabfb8f97526f48378388acacd4d86277fe41d9531b0bf4e2",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, geopandas 1.2.0, folium 0.20.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-27 10:34 (fin − 457 s)",
+      "fin": "2026-11-27 10:42 (encabezado del log)",
+      "duracion_s": 457,
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt (incluido en el ZIP; no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corrida_codigo_actual": {
+    "version": "v12",
+    "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+    "run_id": "20261128T004456Z_106dc0ac",
+    "start_utc": "2026-11-28T00:44:56.432163+00:00",
+    "end_utc": "2026-11-28T00:53:28.441396+00:00",
+    "status": "completed",
+    "resultado": "15 OK, 0 fallas, 225 ejecuciones AppTest",
+    "recibo": "tests/corridas/20261128T004456Z_106dc0ac/RECIBO_CORRIDA.json",
+    "alcance": "pruebas de funciones y AppTest; consulta por función, no clic nativo"
+  }
+}

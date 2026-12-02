@@ -1,0 +1,106 @@
+{
+  "release": "I42_r01",
+  "status": "automation_passed_human_review_pending",
+  "package_sha256": "1766f7fcb34c511aefb21437ef264c283dab435fbefb3758e8c580b21a52bb9b",
+  "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+  "frontend_version": "Cartovisor v12 (sin git; code_sha256 = sha256(json.dumps(codigo, sort_keys=True).encode()) del listado en tests/MANIFIESTO_CONSUMO.json)",
+  "fecha": "2026-11-27",
+  "tests_on_final_bytes": [
+    "verificar_entrega.py: passed, 31 archivos",
+    "En cada arranque: SHA-256 y bytes vs MANIFIESTO, catálogo = manifiesto, banderas en false, solo DEM como map_and_query, diagnostics_map_allowed=false, seis diagnósticos del contrato",
+    "7 TIFF: EPSG:4326, 1552x1977, afín del catálogo",
+    "DEM sin NoData en el rectángulo; 2215.6–3931.7 m dentro de la escala fija 2200–4000 con color_positions de LEYENDAS.json",
+    "Consulta probada como función (equivale al clic; no es clic simulado en el mapa): celda original a resolución completa (fila 1000, columna 800) devuelve el valor del TIFF y 7 filas (DEM + 6 diagnósticos)",
+    "93,194 celdas con HEM_AVAILABLE=0: HEM se muestra 'HEM no disponible en este píxel; no equivale a error cero'",
+    "Categorías EDM/FLM/WBM/TILE_SUPPORT/HEM_AVAILABLE traducidas con el diccionario del catálogo, con su código",
+    "Presentación: reproyección a EPSG:3857 con vecino más cercano a la mitad de ancho y alto de la imagen reproyectada solo para dibujar; sin valores nuevos; la consulta usa siempre el TIFF original",
+    "Fuera del rectángulo: consulta 'fuera'",
+    "Advertencias visibles (DSM no es terreno desnudo; WBM no es inundación; HEM parcial) y atribución Copernicus WorldDEM-30",
+    "v11: marcas de la leyenda DSM tomadas de LEYENDAS.json (ticks 2200, 2400, 2800, 3200, 3600, 4000); prueba en t_i42; aviso de que la imagen ligera puede omitir detalles pequeños y el clic consulta la celda original"
+  ],
+  "UI_cases_reviewed": [
+    "tests/capturas/20_dsm_altura_superficie.png (exportación Folium sin mapa base generada con el código v09, antes de agregar la marca 2400; histórica, en el ZIP de evidencia separado)",
+    {
+      "fecha": "2026-11-26",
+      "quien": "Emilio (Chrome en Mac, localhost)",
+      "casos": [
+        "desktop parcial: mapa con contorno CDMX y leyenda 2200–4000",
+        "native_query: clic en Coyoacán (fila 999, col 714: 2290.1 m) e Iztacalco (fila 737, col 952: 2231.8 m) con diagnósticos traducidos"
+      ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "quien": "Emilio (Chrome en Mac, localhost)",
+      "codigo": "v11",
+      "casos": [
+        "leyenda con marcas 2,200 · 2,400 · 2,800 · 3,200 · 3,600 · 4,000 (las dos primeras quedan muy juntas pero legibles)",
+        "aviso nuevo visible: imagen ligera puede omitir detalles; el clic consulta la celda original",
+        "clic nativo en Iztapalapa (fila 926, columna 1226): 7 filas, DEM 2254.9 m, EDM 1, FLM 2, HEM 0.48 m, WBM 0, TILE 2, HEM disponible"
+      ],
+      "evidencia": [
+        "tests/revision_pantalla/v11_01_dsm_leyenda_2400.jpg",
+        "tests/revision_pantalla/v11_02_dsm_clic_iztapalapa_y_aviso.jpg"
+      ]
+    }
+  ],
+  "UI_cases_pending": [
+    "mobile",
+    "HEM_missing en pantalla",
+    "water_mask_label en pantalla",
+    "Ajusco en pantalla"
+  ],
+  "scientific_eligible": false,
+  "ui_verified": false,
+  "public_release_authorized": false,
+  "corridas_historicas": [
+    {
+      "texto": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 20:14: tests/probar_visor.py 12 OK, 0 fallas, 203 ejecuciones AppTest (443 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac solo cambió la presentación de la lista de Auditoría (sin ' · ' vacío); base repetida en VM: 11 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    }
+  ],
+  "corridas_codigo_v10": [
+    {
+      "version": "v10",
+      "code_sha256": "b5682e4f1ebea9f71d280d1330dc83dbc2bcdad47f61b412ab1145051fa67896",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-26 20:34 (fin − 462 s)",
+      "duracion_s": 462,
+      "fin": "2026-11-26 20:42 (encabezado del log)",
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt de esa corrida (se sobrescribe en cada corrida; el log no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración. La hora 20:51 que se anotó antes fue cuando se registró el resultado.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corridas_codigo_anteriores": [
+    {
+      "version": "v11",
+      "code_sha256": "8e168fa5e59cad4eabfb8f97526f48378388acacd4d86277fe41d9531b0bf4e2",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, geopandas 1.2.0, folium 0.20.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-27 10:34 (fin − 457 s)",
+      "fin": "2026-11-27 10:42 (encabezado del log)",
+      "duracion_s": 457,
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt (incluido en el ZIP; no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corrida_codigo_actual": {
+    "version": "v12",
+    "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+    "run_id": "20261128T004456Z_106dc0ac",
+    "start_utc": "2026-11-28T00:44:56.432163+00:00",
+    "end_utc": "2026-11-28T00:53:28.441396+00:00",
+    "status": "completed",
+    "resultado": "15 OK, 0 fallas, 225 ejecuciones AppTest",
+    "recibo": "tests/corridas/20261128T004456Z_106dc0ac/RECIBO_CORRIDA.json",
+    "alcance": "pruebas de funciones y AppTest; consulta por función, no clic nativo"
+  }
+}

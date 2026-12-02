@@ -1,0 +1,22 @@
+Carto-Visor · pruebas del front · 2026-11-27 18:07
+Python 3.14.5 · streamlit 1.67.0 · geopandas 1.2.0 · folium 0.20.0 · shapely 2.2.0 · pandas 3.1.1
+Entrega: I27_v1 · manifiesto 744234723c9be370bf1d851030cde1aec4f3a8cf5693d34594199e7b2dc5a265
+Complementos: I32_v1 (aire) e I33_v1 (sismo) · I34 rc2 (superficie) + leyendas v1.1 · I36 rc2 (sensibilidad) · I37 r06 (Sentinel-2) · I39 n01 (lluvia) · I40 r02 (Dynamic World) · I42 r01 (DSM) · I43 r01 (topografía) + leyenda I40 v1.1 · corte I58 r01 (I54–I57 verificados; bloque A)
+
+OK    Entrega verificada con el lector oficial (0.6s) release=I27_v1 activos=240
+OK    Uniones 1:1 por ID tal cual (0.7s) 35 uniones 1:1 por ID sin transformar
+OK    Cifras = afirmaciones del reporte (0.1s) registros, asignados, exteriores y SCALL coinciden con el reporte
+OK    Null no se convierte en cero (0.0s) 68 cocientes null con estado not_applicable (no se convierten a 0)
+OK    Cruce de puntos con fronteras (0.2s) dentro / frontera ambigua / fuera
+OK    Entregas I32 (aire) e I33 (sismo) verificadas (0.3s) 12 meses x 22 estaciones = 264 filas; 95 meses sin lectura quedan null; FAR/SAC sin ubicacion en tabla; NO2 4,200 cuadros; MMI/PGA/PGV EPSG:4326 sin valores nuevos al reproyectar
+OK    Entrega I34 (superficie) verificada (0.1s) EPSG:32614 leido del TIFF = grid.json; 5,875 cuadros con dato, 53,525 sin par (gris, no cero); conteo 0 valido; NDVI negativo conservado; consulta por función = cuadro original
+OK    Entrega I36 (sensibilidad) y leyendas I34 v1.1 (0.1s) cierre y ZIP OK; 32 TIFF EPSG:32614 220x270; cobertura 2/3/4 K = 5875/55139/58692; 2 K = I34; ceros válidos; deltas solo en 5,875 celdas y leyenda simétrica; anidamiento no ofrecido; consulta por función = celda original; leyendas I34 v1.1 (0-9 solo par válido)
+OK    Entregas I37 (Sentinel-2) e I39 (lluvia CHIRPS) (0.2s) I37: 38 TIFF EPSG:32614 150x202, 18 mapas (solo map_and_query), sin escenario por defecto, consulta por función = celda original r120_c70 con 9 valores; I39: 52 TIFF EPSG:4326 10x13, días válidos completos, suma de meses = anual, consulta por función = celda original, fuera de extensión detectado
+OK    Entrega I40 (Dynamic World) (0.2s) 150 TIFF EPSG:32614 150x202; 6 periodos; entrada = soporte mar 2022; 144 mapas (auditoría solo en la consulta, todo en 0); escalas fijas 0-1 y 0-31; sin soporte = sin dato; consulta por función = celda original r100_c75 con 16 valores
+OK    Entrega I42 (altura de la superficie DSM) (1.1s) 7 TIFF EPSG:4326 1552x1977; solo DEM como mapa; escala fija 2200-4000 con posiciones; consulta por función = celda original; 93,194 celdas sin HEM rotuladas 'no equivale a error cero'; categorías traducidas; sin valores nuevos
+OK    Entrega I43 (relieve y pendiente) y leyenda I40 v1.1 (0.1s) I43: 24 TIFF EPSG:32614 150x202, 9 mapas sin procesamiento por defecto, diferencias simétricas = bilinear - nearest, consulta por función r90_c60 con 11 valores (4 en diferencia); override I40 0-6 atado a hashes
+OK    Corte I58: integridad I54–I57, igualdad con I54 y casos nativos (0.9s) I58 e I54–I57: 966 archivos con SHA-256 y bytes del manifiesto, ZIP con hash de config; 385 archivos de I37/I39/I40/I42/I43 iguales byte a byte a I54; consulta por función de 4 casos nativos DSM (HEM ausente = texto, WBM con código) y 2 casos I43 de 11 valores
+OK    Conteos I44/I46 (seguridad, agua, DENUE) en I54 (0.7s) 165 balances (mapa + sin asignar = registrado) por dataset/periodo/soporte; 488 sin coordenada; SIN_ASIGNACION no se dibuja; claves texto; consulta por función en geometría original; abril 2023 = 0 seleccionados con aviso
+OK    App completa (AppTest) (486.3s) 225 ejecuciones de la app sin errores
+
+Resultado: 15 OK, 0 fallas · 492s

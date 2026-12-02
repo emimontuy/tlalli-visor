@@ -1,0 +1,105 @@
+{
+  "kind": "frontend_receipt",
+  "iteration": "I40_r02",
+  "source_run": "exp_dw_r02_20261126222525956",
+  "integration_status": "integrated_exploratory",
+  "frontend_version": "Cartovisor v12 (sin git; code_sha256 = sha256(json.dumps(codigo, sort_keys=True).encode()) del listado en tests/MANIFIESTO_CONSUMO.json)",
+  "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+  "fecha": "2026-11-27",
+  "tested_package_sha256": "c11aeb546761910fbc952f39359c5a60384c113a4698a1c91f4124636a129e9c",
+  "tests": [
+    "verificar_entrega.py: passed, 169 archivos",
+    "En cada arranque: SHA-256 y bytes vs MANIFIESTO, catálogo = manifiesto, banderas en false, exactamente los seis periodos",
+    "150 TIFF: EPSG:32614, afín [300,0,461400,0,-300,2166600], 150x202",
+    "Entrada: valid_equiv_days de marzo 2022 (default_recommendation); sin umbral óptimo",
+    "144 capas seleccionables (show_as_thematic); invalid_equiv_days solo en la consulta como auditoría; todos sus valores = 0",
+    "Leyendas fijas de LEYENDAS.json (0–1 y 0–31) en todos los periodos; NoData transparente; cero es valor",
+    "Donde valid_equiv_days = 0, p_trees (2023_05) es NoData, y viceversa",
+    "Consulta probada como función (equivale al clic; no es clic simulado en el mapa): celda original r100_c75 (2022_03 f_built). Con probabilidad o frecuencia: 16 valores (9 clases de la familia incluida la elegida, 5 soportes, 2 de ambigüedad); con soporte o ambigüedad: 7 valores (5 soportes, 2 de ambigüedad)",
+    "Reproyección solo para dibujar, vecino más cercano, sin valores nuevos",
+    "Sin diferencias 2023−2022, sin sumas entre meses, sin mapa por clase ganadora",
+    "Atribución CC-BY 4.0 (Google, NGS, WRI; Copernicus; Brown et al. 2022) visible en las notas",
+    "v10: leyenda externa I40 v1.1 integrada como modo opcional 'Detalle individual 0–6 días equivalentes válidos', solo para valid_equiv_days, rotulado en leyenda y aviso; atada a parent_package_sha256 y parent_legend_sha256; se bloquea si algún valor > 6 o si los hashes no coinciden (prueba incluida); 0–31 sigue por defecto y para comparar"
+  ],
+  "screens_reviewed": [
+    "tests/capturas/18_dynamicworld_2022_03_soporte.png y tests/capturas/19_dynamicworld_2023_04_prob_arboles.png (exportaciones Folium sin mapa base; no sustituyen la revisión de pantalla)",
+    {
+      "fecha": "2026-11-26",
+      "quien": "Emilio (Chrome en Mac, localhost)",
+      "alcance": "parcial",
+      "revisado": [
+        "marzo 2022, probabilidad media Árboles con contorno CDMX",
+        "clic r45_c94 (GAM) y r88_c77 (Coyoacán): árboles 0.03, construido 0.76/0.75, lista completa en Auditoría"
+      ]
+    }
+  ],
+  "pending": [
+    "otros periodos, frecuencia, ambigüedad y soporte bajo en pantalla",
+    "celular"
+  ],
+  "issues": [
+    "Con la escala fija 0–31 el soporte (mediana 2–5 días) se ve muy claro; se respeta la leyenda entregada"
+  ],
+  "ui_verified": false,
+  "public_release_authorized": false,
+  "limits": "Sin pruebas heredadas; no afirma publicación pública.",
+  "scientific_eligible": false,
+  "UI_reviewed": [
+    "Revisión en pantalla del usuario (Mac, Chrome, 2026-11-26 20:54–21:03): leyenda complementaria I40 v1.1 'Detalle individual 0–6' visible (marzo 2022, 0.0–6.0, '· DETALLE 0–6')"
+  ],
+  "corridas_historicas": [
+    {
+      "texto": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 19:26: tests/probar_visor.py 11 OK, 0 fallas, 200 ejecuciones AppTest (440 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v09 (agrega I42): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 20:14: tests/probar_visor.py 12 OK, 0 fallas, 203 ejecuciones AppTest (443 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac solo cambió la presentación de la lista de Auditoría (sin ' · ' vacío); base repetida en VM: 11 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    }
+  ],
+  "corridas_codigo_v10": [
+    {
+      "version": "v10",
+      "code_sha256": "b5682e4f1ebea9f71d280d1330dc83dbc2bcdad47f61b412ab1145051fa67896",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-26 20:34 (fin − 462 s)",
+      "duracion_s": 462,
+      "fin": "2026-11-26 20:42 (encabezado del log)",
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt de esa corrida (se sobrescribe en cada corrida; el log no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración. La hora 20:51 que se anotó antes fue cuando se registró el resultado.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corridas_codigo_anteriores": [
+    {
+      "version": "v11",
+      "code_sha256": "8e168fa5e59cad4eabfb8f97526f48378388acacd4d86277fe41d9531b0bf4e2",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, geopandas 1.2.0, folium 0.20.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-27 10:34 (fin − 457 s)",
+      "fin": "2026-11-27 10:42 (encabezado del log)",
+      "duracion_s": 457,
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt (incluido en el ZIP; no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corrida_codigo_actual": {
+    "version": "v12",
+    "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+    "run_id": "20261128T004456Z_106dc0ac",
+    "start_utc": "2026-11-28T00:44:56.432163+00:00",
+    "end_utc": "2026-11-28T00:53:28.441396+00:00",
+    "status": "completed",
+    "resultado": "15 OK, 0 fallas, 225 ejecuciones AppTest",
+    "recibo": "tests/corridas/20261128T004456Z_106dc0ac/RECIBO_CORRIDA.json",
+    "alcance": "pruebas de funciones y AppTest; consulta por función, no clic nativo"
+  }
+}

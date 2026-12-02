@@ -1,0 +1,57 @@
+{
+  "recibo": "RECIBO_FRONTEND I32 v1 / I33 v1 / I34 rc2 (copia fuera de los paquetes sellados)",
+  "fecha": "2026-11-26",
+  "frontend": {
+    "version": "Cartovisor v05 (sin git; identificador = SHA-256 del listado de código en tests/MANIFIESTO_CONSUMO.json)",
+    "codigo_sha256": "faf41617379cbeb7ded823c026d2f84827bc538b172d39667421c33a4ecb3dd0",
+    "stack_prueba": "Python 3.10.12 · streamlit 1.65.0 · folium 0.20.0 · rasterio 1.4.4 · geopandas 1.1.4 (VM Linux)",
+    "stack_usuario": "Python 3.14.5 · streamlit 1.67.0 · folium 0.20.0 · rasterio 1.5.1 (Mac de Emilio) — corrida completa 2026-11-25: 8 OK, 0 fallas, 104 ejecuciones de la app (tests/registro_pruebas.txt)",
+    "archivos_nuevos_o_cambiados": [
+      "ambiente.py",
+      "superficie.py",
+      "raster_web.py",
+      "carto_visor.py",
+      "config_visor.json",
+      "tests/probar_visor.py",
+      "tests/exportar_vistas.py",
+      "tests/generar_manifiesto.py",
+      "LEEME.md"
+    ]
+  },
+  "niveles": {
+    "archivos_validos": "SÍ: SHA-256 de cada archivo = MANIFIESTO.json (I32 19, I33 23, I34 26 archivos, sin archivos extra); catálogo = manifiesto; public_release_authorized, scientific_eligible y ui_verified siguen en false.",
+    "carga_comprobada": "SÍ: tests/probar_visor.py (7 pruebas OK) + AppTest de Streamlit: 38 ejecuciones nuevas (aire 3 periodos x 2 colores, NO2, sismo x3, superficie x6, puntos, conflicto de dos mapas) + 22 de regresión, 0 errores. En la Mac del usuario: 8 OK, 0 fallas, 104 ejecuciones (261 s). Después se agregó color a los puntos I34 según el mapa elegido (3 casos más de AppTest, 0 errores en la VM).",
+    "interfaz_comprobada": "PARCIAL: 6 vistas exportadas (tests/exportaciones/07–12.html) y capturadas en Chrome sin mapa base (tests/capturas/07–12.png). Falta revisión humana en navegador, en móvil y en la Mac. NO se declara UI validada."
+  },
+  "evidencias": {
+    "crs": {
+      "I34": "EPSG:32614 leído del GeoTIFF = grid.json; transform [300,0,456000,0,-300,2181000]; 220x270",
+      "I33": "EPSG:4326 leído del GeoTIFF = grid.json; forma 625x667",
+      "metodo": "Se usa el GeoTIFF, no el PNG. Reproyección a EPSG:3857 con vecino más cercano; prueba: el conjunto de valores reproyectados es subconjunto de los originales (sin valores nuevos, sin interpolar). NoData -9999 -> transparente o gris."
+    },
+    "leyendas_unidades": {
+      "I34": "paleta y rango de legends.json (LST 0–60 °C, NDVI -1–1, cuentas 0–24 imágenes, fracción 0.8–1)",
+      "I33": "stops de legends.json (MMI 0–10 intensidad, PGA 0–100 %g, PGV 0–100 cm/s), rotulada 'leyenda propia'",
+      "I32": "PM2.5 µg/m³; completitud 0–1; NO2 en mol/m² (la leyenda usa pasos de 0.0001 mol/m², dicho en el título; cursor y tablas muestran el valor tal cual)"
+    },
+    "conteos_vacios": {
+      "I34": "5,875 cuadros con dato, 53,525 sin par válido en gris 'sin dato' (no cero, no ocultos); conteo 0 válido en paired_image_count; 1 NDVI negativo conservado; sin media territorial",
+      "I32": "12 meses x 22 estaciones = 264 filas, filtradas por mes ANTES de dibujar; 95 meses-estación con media null en gris; FAR y SAC sin geometría solo en tabla; NO2 4,200 cuadros",
+      "I33": "416,875 celdas válidas por banda; MMI/PGA/PGV no se suman"
+    },
+    "id_y_tiempo": {
+      "I34": "consulta por clic devuelve el cuadro original rRRR_cCCC y sus 6 bandas; prueba: el clic en el centro de un punto observado devuelve su mismo cell_id y LST; periodo 2025-03-01 a 2025-06-01 exclusivo; claves NO se unen con I31",
+      "I32": "station_month_id / station_code tal cual; NO2 solo seleccionable con enero 2025 (o sin estaciones); contexto de enero solo descriptivo",
+      "I33": "evento us2000ar20 2017-09-19; producto 2020-06-05; clic devuelve las 3 bandas de la celda original"
+    },
+    "carga_y_errores": "Si falta rasterio o la carpeta, el panel muestra un mensaje y el resto del visor sigue. Si un hash no coincide, la verificación se detiene con el nombre del archivo. Aviso si el manifiesto en data/ no coincide con config_visor.json.",
+    "accesibilidad": "Textos sencillos con ayuda; aviso de cobertura visible (st.warning); 'sin dato' en gris con texto, no solo color; resumen descargable en texto; se conservan las opciones de accesibilidad existentes. Sin auditoría formal de contraste de las paletas entregadas.",
+    "rendimiento": "Verificación de I32+I33 0.03 s, I34 0.02 s; cada ráster preparado en ≤0.05 s y en caché por versión (I34 813x660 px, I33 643x650 px). Capa NO2 ≈2.1 MB en el HTML; puntos I34 (5,875) solo si se activan."
+  },
+  "observaciones_para_ricky": [
+    "La leyenda de cuentas I34 va de 0 a 24 pero el máximo de imágenes que sirvieron es 9: la capa por defecto se ve muy clara. ¿Podemos usar 0–9 o 0–12 en una versión de leyendas?",
+    "I30 ya no se dibuja; se conserva como antecedente dentro de I32/I33 (inputs/).",
+    "No se usaron los handoffs grandes ni sus verificadores (herramientas/verificar_archivos.py); la verificación fue por manifiesto de cada ZIP de consumo."
+  ],
+  "sin_cambios": "GWR bloqueado; publicación no autorizada; no se modificó ningún archivo de las entregas."
+}

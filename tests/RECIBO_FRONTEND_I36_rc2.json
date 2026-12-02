@@ -1,0 +1,131 @@
+{
+  "schema": "cartovisor.frontend_receipt/1.0",
+  "status": "automation_passed_human_review_pending",
+  "fecha": "2026-11-26",
+  "frontend_version": "Cartovisor v12 (sin git; code_sha256 = sha256(json.dumps(codigo, sort_keys=True).encode()) del listado en tests/MANIFIESTO_CONSUMO.json)",
+  "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+  "package_hashes": {
+    "Cartovisor_Consumo_I36_rc2.zip": "217ca5d8317b461750f09525f4c83c61b5a11426fbec925f7e840fdb97b0a8f1",
+    "Cartovisor_Leyendas_I34_v1_1.zip": "c635458618722a28e6e586298b1cdc4d149dda844f10155719aee0673c488f17",
+    "Handoff_Frontend_Emilio_I36_rc2.zip": "35bf5f9a066fdd7df2fa148a2d9de549bfc71983c2bbbc220f293557d7025c20"
+  },
+  "load_checks": [
+    "verificar_entrega.py --closure CIERRE_ENTREGA.json: Consumo I36 OK 47 archivos; Leyendas OK 5 archivos",
+    "MANIFIESTO_FRONTEND.json del handoff: 14 archivos sin diferencias",
+    "En cada arranque del visor: estado del cierre, SHA del ZIP vs CIERRE, SHA de cada archivo vs MANIFIESTO, catálogo = manifiesto, banderas en false (incl. preferred_threshold_selected)",
+    "v07: la verificación del ZIP de I36 ahora es obligatoria (si falta, la sección se bloquea); prueba incluida. Mac 2026-11-26 16:32: 10 OK, 0 fallas, 166 ejecuciones."
+  ],
+  "georeference_original_cell_checks": [
+    "32 TIFF: CRS EPSG:32614, afín [300,0,456000,0,-300,2181000], 220x270 = grid.json",
+    "k2_lst_mean idéntico píxel a píxel a I34 lst_day_c_mean",
+    "Reproyección solo para dibujar a EPSG:3857 con vecino más cercano; NoData -9999 preservado",
+    "Clic: consulta la celda original (r100_c150 en k3_lst_mean devuelve el valor del TIFF); claves no se unen con I31"
+  ],
+  "zero_nodata_checks": [
+    "Cuentas: sin NoData y ceros = 59,400 − celdas observadas en cada escenario (53,525 / 4,261 / 708)",
+    "Cuentas sin máscara gris de LST (prueba: ningún píxel gris en k2_pair_count)",
+    "Deltas solo en celdas de referencia 2 K (≤5,875) y NoData en gris 'sin dato', nunca cero"
+  ],
+  "scenario_legend_checks": [
+    "Cobertura por escenario = summary.json: 5,875 / 55,139 / 58,692 celdas (9.9 / 92.8 / 98.8 %)",
+    "Escalas fijas del catálogo en los tres escenarios; cuentas 0–24; deltas simétricas (−2 a 2 °C, −0.1 a 0.1 NDVI)",
+    "Leyendas I34 v1.1 aplicadas como override externo solo si parent_raster_sha256 = thermal_vegetation.tif de I34; paired_image_count 0–9 en vista individual; eligible/any 0–24",
+    "Se abre con cuentas a 2 K y aviso 'Escenarios exploratorios; no elegir umbral por cobertura'",
+    "Bandas nesting_violation_k3/k4 no se ofrecen como mapa (30 capas ofrecibles de 32)",
+    "LST rotulada 'temperatura de la superficie' en I34 e I36"
+  ],
+  "desktop_human_review": {
+    "fecha": "2026-11-26",
+    "quien": "Emilio (Chrome en Mac, localhost)",
+    "alcance": "parcial",
+    "revisado": [
+      "Sensibilidad 2 K y 4 K con cuentas: escala común 0–24, aviso amarillo visible",
+      "4 K cambio de temperatura vs 2 K: solo cuadros de referencia coloreados, resto gris",
+      "Clic en cuadro: consulta r105_c113 con 8 valores, deltas 'sin dato (no es cero)' fuera de la referencia"
+    ],
+    "corregido_tras_revision": "La tabla de Auditoría se veía angosta y ocultaba los valores; ahora es lista (tras la corrida de 9 OK; cambio solo de presentación en carto_visor.py)",
+    "no_revisado": [
+      "3 K",
+      "soporte común",
+      "NDVI/fracción",
+      "contraste de paletas",
+      "lector de pantalla"
+    ]
+  },
+  "mobile_human_review": null,
+  "ui_verified": false,
+  "public_release_authorized": false,
+  "issues": [
+    "Revisión humana de escritorio y móvil pendiente; contraste de paletas sin auditar.",
+    "Las capturas (tests/capturas/10-15) son exportaciones Folium sin mapa base, no prueba de UI."
+  ],
+  "recibo_anterior_preservado": "tests/RECIBO_FRONTEND_I32_I33_I34.json (sha256 11edfd7b…0048, igual al RECIBO_EMILIO_ORIGINAL del handoff)",
+  "scientific_eligible": false,
+  "corridas_historicas": [
+    {
+      "texto": "Automatización VM (Python 3.10.12, streamlit 1.65, rasterio 1.4.4): tests/probar_visor.py base 8 OK, 0 fallas; AppTest sensibilidad 29 ejecuciones sin errores (2/3/4 K, cada variable, soporte común, conflicto de dos mapas)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26: tests/probar_visor.py 9 OK, 0 fallas, 134 ejecuciones AppTest sin errores (316 s). Corrida nueva con esta versión; no se heredan resultados anteriores.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Tras el cambio de presentación de Auditoría: base 8 OK, 0 fallas en VM (AppTest de la Mac corrió antes de este cambio)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v08 (agrega I40): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 19:26: tests/probar_visor.py 11 OK, 0 fallas, 200 ejecuciones AppTest (440 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v09 (agrega I42): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 20:14: tests/probar_visor.py 12 OK, 0 fallas, 203 ejecuciones AppTest (443 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac solo cambió la presentación de la lista de Auditoría (sin ' · ' vacío); base repetida en VM: 11 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    }
+  ],
+  "corridas_codigo_v10": [
+    {
+      "version": "v10",
+      "code_sha256": "b5682e4f1ebea9f71d280d1330dc83dbc2bcdad47f61b412ab1145051fa67896",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-26 20:34 (fin − 462 s)",
+      "duracion_s": 462,
+      "fin": "2026-11-26 20:42 (encabezado del log)",
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt de esa corrida (se sobrescribe en cada corrida; el log no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración. La hora 20:51 que se anotó antes fue cuando se registró el resultado.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corridas_codigo_anteriores": [
+    {
+      "version": "v11",
+      "code_sha256": "8e168fa5e59cad4eabfb8f97526f48378388acacd4d86277fe41d9531b0bf4e2",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, geopandas 1.2.0, folium 0.20.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-27 10:34 (fin − 457 s)",
+      "fin": "2026-11-27 10:42 (encabezado del log)",
+      "duracion_s": 457,
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt (incluido en el ZIP; no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corrida_codigo_actual": {
+    "version": "v12",
+    "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+    "run_id": "20261128T004456Z_106dc0ac",
+    "start_utc": "2026-11-28T00:44:56.432163+00:00",
+    "end_utc": "2026-11-28T00:53:28.441396+00:00",
+    "status": "completed",
+    "resultado": "15 OK, 0 fallas, 225 ejecuciones AppTest",
+    "recibo": "tests/corridas/20261128T004456Z_106dc0ac/RECIBO_CORRIDA.json",
+    "alcance": "pruebas de funciones y AppTest; consulta por función, no clic nativo"
+  }
+}

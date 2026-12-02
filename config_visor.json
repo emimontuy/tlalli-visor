@@ -1,0 +1,164 @@
+{
+  "descripcion": "Configuración del Carto-Visor (front). Rutas relativas a esta carpeta.",
+  "entrega_pipeline": {
+    "carpeta": "data/entrega_i27",
+    "release_esperado": "I27_v1",
+    "manifiesto_sha256": "744234723c9be370bf1d851030cde1aec4f3a8cf5693d34594199e7b2dc5a265",
+    "zip_origen": "Cartovisor_Frontend_Reportes_I27_v1.zip",
+    "zip_sha256": "186661e8a49b3347efc6829a4e93abc8e609a804bdd5594c912cb3604aff1484",
+    "lector": "lector_i27.py (copia sin cambios del lector entregado)"
+  },
+  "entregas_separadas": {
+    "seguridad_y_transporte": "data/seguridad_y_transporte (handoff v1: sectores/cuadrantes SSC y geometría de trazos GTFS)",
+    "vialidades": "data/vialidades (vialidades ligeras v1)"
+  },
+  "presentacion": {
+    "simplificacion_trazos_m": 3,
+    "crs_metrico_para_simplificar": "EPSG:32614",
+    "soporte_validacion_por_defecto": "all_train",
+    "opacidad_raster_sismo": 0.6
+  },
+  "entrega_i30": {
+    "carpeta": "(movida a Diseño_implementacion_NO_USADO/ya_no_usado_i30_2026-11-25)",
+    "release_esperado": "I30_v1",
+    "manifiesto_sha256": "69a720ebf0336c28dc739d8ee674949ab5defa2969ae94fcd0155688a4ffd726",
+    "zip_origen": "Cartovisor_Consumo_I30_v1.zip",
+    "zip_sha256": "fb3bde117c89fdcbe45f5c92192c126b4a577ddeea547aaa0b19d228cb50af7b",
+    "lector": "lector_i30.py (copia sin cambios de reader/public_layers_consumer.py)",
+    "nota": "Antecedente: ya no se dibuja; viaja dentro de I32/I33 (inputs/)."
+  },
+  "entrega_i32": {
+    "carpeta": "data/entrega_i32",
+    "release_esperado": "I32_v1",
+    "manifiesto_sha256": "8c902dba818cfafa7ec7d34cfc5f843f31a754cb24e86fc1ffee88785506ebbf",
+    "zip_origen": "Cartovisor_Consumo_Aire_I32_v1.zip",
+    "zip_sha256": "429e6e9c0e85cd881c7a868f9dbecb8d15835219e7c9cd45f8a0387d970efa2f",
+    "nota": "Aire: PM2.5 mensual 2025, completitud y NO2 satelital de enero (I31 rc2 incluido). Sustituye en el visor al aire de I30."
+  },
+  "entrega_i33": {
+    "carpeta": "data/entrega_i33",
+    "release_esperado": "I33_v1",
+    "manifiesto_sha256": "333528ce04b1f9dbd797df695624ecd13c808cbd95f19f63b2e2bde471ba0c42",
+    "zip_origen": "Cartovisor_Consumo_Sismo_I33_v1.zip",
+    "zip_sha256": "4b02139469c8a0039534a8dd8f867dd6b939d46400c9568d66c034fa38f9e4b5",
+    "nota": "Sismo 19-sep-2017: MMI, PGA y PGV en GeoTIFF monobanda. Sustituye en el visor al sismo de I30."
+  },
+  "entrega_i34": {
+    "carpeta": "data/entrega_i34",
+    "release_esperado": "I34_rc2",
+    "manifiesto_sha256": "ef4f0f21058e849b6f155c0429b7439769061646acbc1f4a9bb2bafc3ed44f93",
+    "zip_origen": "Cartovisor_Consumo_Superficie_I34_rc2.zip",
+    "zip_sha256": "7bde62ee7242c6e2894f8f6e585de1f5fff8382c51534910b601e3a84650e8d7",
+    "nota": "Superficie: LST (temperatura de la superficie, de día) y NDVI, marzo-mayo 2025. Cobertura limitada."
+  },
+  "entrega_i36": {
+    "carpeta": "data/entrega_i36",
+    "release_esperado": "I36_rc2",
+    "manifiesto_sha256": "45f8fc768801a56780dbd3437fcb290d6498ccd7c47524d9ee859efe07ce3f22",
+    "zip_origen": "Cartovisor_Consumo_I36_rc2.zip",
+    "zip_sha256": "217ca5d8317b461750f09525f4c83c61b5a11426fbec925f7e840fdb97b0a8f1",
+    "cierre": "data/originales/CIERRE_ENTREGA_I36_rc2.json",
+    "handoff": "Handoff_Frontend_Emilio_I36_rc2.zip",
+    "nota": "Sensibilidad ST_QA 2/3/4 K (mismo periodo que I34). 2 K = referencia. Escenarios exploratorios."
+  },
+  "leyendas_i34_v1_1": {
+    "carpeta": "data/leyendas_i34_v1_1",
+    "release_esperado": "I34_legends_v1.1",
+    "manifiesto_sha256": "3141359d69e802295c9634b92a5cc38b59890b5cbbdd96a3a63e3455391b6438",
+    "zip_origen": "Cartovisor_Leyendas_I34_v1_1.zip",
+    "zip_sha256": "c635458618722a28e6e586298b1cdc4d149dda844f10155719aee0673c488f17",
+    "nota": "Override externo de presentación para I34: imágenes con par válido 0–9 en la vista individual."
+  },
+  "entrega_i37": {
+    "carpeta": "data/entrega_i37",
+    "release_esperado": "I37_r06",
+    "manifiesto_sha256": "079928df6f149cdb12a5b50d84c3ec9ac9a0641f60fddeb3e540b00f75ae55ac",
+    "zip_origen": "Cartovisor_Consumo_Optico_I37_r06.zip",
+    "zip_sha256": "871c748c2eecbe6c933924f254bdbabd72f96e1affc3bce2a10c509df94010e2",
+    "nota": "Sentinel-2 NDVI/fracción válida/días, mar-may 2022 y 2023, tres escenarios cs_cdf sin preferido. Exploratorio."
+  },
+  "entrega_i39": {
+    "carpeta": "data/entrega_i39",
+    "release_esperado": "I39_CHIRPS_receipt_n01",
+    "manifiesto_sha256": "5ce13cd519bf6e315e9876c221f5c19b6a2514179fbb88c10412a4eebc2ed7e3",
+    "zip_origen": "Cartovisor_Consumo_CHIRPS_I39_r01_n01.zip",
+    "zip_sha256": "5ca21eb3efcbcd625ccaa17a2d8cb60618a037bc238fa9c8c5fc07ac5d6ecaea",
+    "nota": "Lluvia estimada CHIRPS 2022-2023, mensual y anual, 0.05°."
+  },
+  "entrega_i40": {
+    "carpeta": "data/entrega_i40",
+    "release_esperado": "I40_r02_recepcion_completa",
+    "manifiesto_sha256": "b2409e4f91fbfb41fd2b9ed1303cdfc5ff9df83beffcaa20a28c71abfdfa3730",
+    "zip_origen": "Cartovisor_Consumo_DynamicWorld_I40_r02.zip",
+    "zip_sha256": "c11aeb546761910fbc952f39359c5a60384c113a4698a1c91f4124636a129e9c",
+    "nota": "Dynamic World: probabilidad y frecuencia por clase, ambigüedad y soporte; 6 meses (mar-may 2022 y 2023)."
+  },
+  "entrega_i42": {
+    "carpeta": "data/entrega_i42",
+    "release_esperado": "I42_r01",
+    "manifiesto_sha256": "53af33ba6f41a6b08bafd1d4e250a55dfc4aaaf99e1cf5af37cb5df6f2b93a23",
+    "zip_origen": "Cartovisor_Consumo_DSM_I42_r01.zip",
+    "zip_sha256": "1766f7fcb34c511aefb21437ef264c283dab435fbefb3758e8c580b21a52bb9b",
+    "nota": "DSM Copernicus WorldDEM-30 (altura de la superficie) + 6 diagnósticos solo de consulta."
+  },
+  "leyendas_i40_v1_1": {
+    "carpeta": "data/leyendas_i40_v1_1",
+    "release_esperado": "I40_leyendas_v1.1",
+    "manifiesto_sha256": "a46ad03f262100a7ac9cd41774ff72880b4c24f7070b1f4b2324dd9329791575",
+    "zip_origen": "Cartovisor_Leyendas_I40_v1_1_Revision_v08.zip",
+    "zip_sha256": "b9b91f009e660d75ca83feac7a19b1898ad803217f1d3bd580ca2c8c17cb0e4e",
+    "nota": "Override externo opcional 0–6 solo para valid_equiv_days en vista individual; 0–31 por defecto y para comparar."
+  },
+  "entrega_i43": {
+    "carpeta": "data/entrega_i43",
+    "release_esperado": "I43_r01",
+    "manifiesto_sha256": "462bb1f4637eca8659bfeaac816cf44fee638e19590c33eb04446d51e237bfdf",
+    "zip_origen": "Cartovisor_Consumo_Topografia_I43_r01.zip",
+    "zip_sha256": "9e0c8c187c7c0e1e303d57c060e264538aa39e5f441d71d47a66e87ab482db6a",
+    "nota": "Covariables de superficie a 300 m: altura media, relieve local y pendiente media; nearest/bilinear y diferencias."
+  },
+  "entrega_i58": {
+    "carpeta": "data/entrega_i58",
+    "release_esperado": "I58_r01",
+    "manifiesto_sha256": "121e1196511f94bc0d28d220d0c11658fe4b80e3ec81b7c6f1cb64a2632c2dee",
+    "zip_origen": "Cartovisor_Corte_Agregado_I58_r01.zip",
+    "zip_sha256": "7a46f92b88c60261f07eddb78314fe77de21cf1aee0985aca062a0c3de126646",
+    "nota": "Corte agregado I44–I57 y revisión de v11; contiene los cuatro paquetes sellados I54–I57 en paquetes/."
+  },
+  "entrega_i54": {
+    "carpeta": "data/entrega_i54",
+    "release_esperado": "I54_r01",
+    "manifiesto_sha256": "50238a3a8e1aa2c4ef35ab8a3d4b21b079bdd8f42c4acad98e2397ee29425c2f",
+    "zip_origen": "Cartovisor_Consumo_Consolidado_I54_r01.zip",
+    "zip_ruta": "data/entrega_i58/paquetes/Cartovisor_Consumo_Consolidado_I54_r01.zip",
+    "zip_sha256": "5b8d1b4c631ffd5351084fce545fcc57794a65e65e5beabff9e15a73fa925704",
+    "nota": "Consumo consolidado: 14 familias, 420 TIFF (271 heredados de I37–I43, 149 de I51), tablas y geometrías."
+  },
+  "entrega_i55": {
+    "carpeta": "data/entrega_i55",
+    "release_esperado": "I55_r01",
+    "manifiesto_sha256": "ac28d4f1f27121601fbdd94ee26d66f6b844b3c51f4610f06a4457b69a166c23",
+    "zip_origen": "Cartovisor_Cierre_Por_Uso_I55_r01.zip",
+    "zip_ruta": "data/entrega_i58/paquetes/Cartovisor_Cierre_Por_Uso_I55_r01.zip",
+    "zip_sha256": "66c2d4ab49823effabb8eb87ba0c704f3339d37a8c8dc9957293d5ccf2453f53",
+    "nota": "Cierre técnico por uso del objetivo 1 (S1/S2/W1/W2/H1/H2D); no acredita UI ni inferencia."
+  },
+  "entrega_i56": {
+    "carpeta": "data/entrega_i56",
+    "release_esperado": "I56_r01",
+    "manifiesto_sha256": "fc9eda559296ab28cf1169870d8d10ebb52f3f61babcc0c8f8681725416aafa7",
+    "zip_origen": "Cartovisor_Protocolo_Analitico_I56_r01.zip",
+    "zip_ruta": "data/entrega_i58/paquetes/Cartovisor_Protocolo_Analitico_I56_r01.zip",
+    "zip_sha256": "64b4f51f38446fac91b9e6757b820957c93c2e4438227757ddc4e24e0be04bde",
+    "nota": "Protocolo descriptivo: principal y complementos."
+  },
+  "entrega_i57": {
+    "carpeta": "data/entrega_i57",
+    "release_esperado": "I57_r01",
+    "manifiesto_sha256": "b8a7848d731ca947f1230d792dcb560f8653536232870732ec660bb91643f268",
+    "zip_origen": "Cartovisor_Ajustes_Descriptivos_I57_r01.zip",
+    "zip_ruta": "data/entrega_i58/paquetes/Cartovisor_Ajustes_Descriptivos_I57_r01.zip",
+    "zip_sha256": "bf8e18ce427ee51453f8cab05d7b72a39451642b7c6d93b332e186f776dd1771",
+    "nota": "18 ajustes descriptivos globales S2/W2 y comprobaciones; solo tablas y consulta, sin mapas nuevos."
+  }
+}

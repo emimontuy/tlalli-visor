@@ -1,0 +1,111 @@
+{
+  "schema": "cartovisor.frontend.receipt/1.0",
+  "status": "automation_passed_human_review_pending",
+  "iteration": "I37",
+  "revision": "r06",
+  "export_id": "exp_optical_r06_20261126200001333",
+  "frontend_version": "Cartovisor v12 (sin git; code_sha256 = sha256(json.dumps(codigo, sort_keys=True).encode()) del listado en tests/MANIFIESTO_CONSUMO.json)",
+  "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+  "fecha": "2026-11-26",
+  "received_package_sha256": "871c748c2eecbe6c933924f254bdbabd72f96e1affc3bce2a10c509df94010e2",
+  "manifest_verified": true,
+  "checks": [
+    "verificar_entrega.py: OK 61 archivos del manifiesto",
+    "En cada arranque: SHA-256 y bytes de cada archivo vs MANIFIESTO, catálogo = manifiesto, banderas en false, default_selection=null y no_preferred_threshold=true",
+    "38 COG leídos: EPSG:32614, afín [300,0,461400,0,-300,2166600], 150x202",
+    "Solo las 18 capas map_and_query son seleccionables como mapa; los 20 query_diagnostic se muestran al hacer clic",
+    "Sin escenario por defecto: el mapa no aparece hasta elegir cs_cdf 0.50/0.60/0.65; ninguno rotulado como recomendado",
+    "Escalas fijas del catálogo (NDVI -1 a 1, fracción 0 a 1, días 0 a 19) iguales entre años y escenarios",
+    "Consulta probada como función (equivale al clic; no es clic simulado en el mapa): celda original r120_c70 en 2023 ndvi_60 devuelve el valor de la banda 1 y 9 valores (4 comunes + 5 del escenario)",
+    "Reproyección solo para dibujar, vecino más cercano: sin valores nuevos; NoData transparente rotulado 'sin dato'",
+    "No se ofrecen restas entre años ni escenarios"
+  ],
+  "evidence": [
+    "tests/capturas/16_sentinel2_2023_ndvi_060.png (exportación Folium sin mapa base)",
+    "tests/registro_pruebas.txt"
+  ],
+  "issues": [],
+  "pending": [
+    "desktop_all_years_scenarios (revisión humana)",
+    "mobile",
+    "warnings_and_labels sin truncado en pantalla real",
+    "2022 y filtros 0.50/0.65 en pantalla"
+  ],
+  "ui_verified": false,
+  "scientific_eligible": false,
+  "public_release_authorized": false,
+  "desktop_human_review": {
+    "fecha": "2026-11-26",
+    "quien": "Emilio (Chrome en Mac, localhost)",
+    "alcance": "parcial",
+    "revisado": [
+      "Sin escenario: mapa vacío con aviso 'elige un escenario'",
+      "2023, filtro intermedio, NDVI con contorno CDMX",
+      "Clic r71_c80 con valores y diagnósticos"
+    ],
+    "corregido_tras_revision": "Nombres de escenarios en lenguaje sencillo; en Auditoría primero las capas del mapa y días equivalentes con 1 decimal"
+  },
+  "corridas_historicas": [
+    {
+      "texto": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26: tests/probar_visor.py 10 OK, 0 fallas, 166 ejecuciones AppTest (383 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac se cambiaron solo textos de optico.py (nombres de escenarios, orden y decimales en Auditoría); base repetida en VM: 9 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v08 (agrega I40): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 19:26: tests/probar_visor.py 11 OK, 0 fallas, 200 ejecuciones AppTest (440 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "v09 (agrega I42): Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1), 2026-11-26 20:14: tests/probar_visor.py 12 OK, 0 fallas, 203 ejecuciones AppTest (443 s)",
+      "code_sha256": "no conservado (código anterior a v10)"
+    },
+    {
+      "texto": "Después de la corrida en Mac solo cambió la presentación de la lista de Auditoría (sin ' · ' vacío); base repetida en VM: 11 OK, 0 fallas.",
+      "code_sha256": "no conservado (código anterior a v10)"
+    }
+  ],
+  "corridas_codigo_v10": [
+    {
+      "version": "v10",
+      "code_sha256": "b5682e4f1ebea9f71d280d1330dc83dbc2bcdad47f61b412ab1145051fa67896",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-26 20:34 (fin − 462 s)",
+      "duracion_s": 462,
+      "fin": "2026-11-26 20:42 (encabezado del log)",
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt de esa corrida (se sobrescribe en cada corrida; el log no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración. La hora 20:51 que se anotó antes fue cuando se registró el resultado.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corridas_codigo_anteriores": [
+    {
+      "version": "v11",
+      "code_sha256": "8e168fa5e59cad4eabfb8f97526f48378388acacd4d86277fe41d9531b0bf4e2",
+      "comando": "source .venv/bin/activate; python tests/probar_visor.py",
+      "entorno": "Mac del usuario (Python 3.14.5, streamlit 1.67.0, geopandas 1.2.0, folium 0.20.0, rasterio 1.5.1)",
+      "inicio": "≈2026-11-27 10:34 (fin − 457 s)",
+      "fin": "2026-11-27 10:42 (encabezado del log)",
+      "duracion_s": 457,
+      "resultado": "13 OK, 0 fallas, 214 ejecuciones AppTest",
+      "log": "tests/registro_pruebas.txt (incluido en el ZIP; no contiene el hash de código)",
+      "nota": "La hora del encabezado de tests/registro_pruebas.txt se escribe al terminar (datetime.now() en la línea 580 de probar_visor.py, después de las pruebas), así que es la hora de fin; el inicio = fin − duración.",
+      "alcance": "pruebas de funciones y AppTest de selectores/avisos; no simula clics en el mapa"
+    }
+  ],
+  "corrida_codigo_actual": {
+    "version": "v12",
+    "code_sha256": "e4264846508f0ca4059fb72e523b51ce213da054a78b4ccf800c835811882aad",
+    "run_id": "20261128T004456Z_106dc0ac",
+    "start_utc": "2026-11-28T00:44:56.432163+00:00",
+    "end_utc": "2026-11-28T00:53:28.441396+00:00",
+    "status": "completed",
+    "resultado": "15 OK, 0 fallas, 225 ejecuciones AppTest",
+    "recibo": "tests/corridas/20261128T004456Z_106dc0ac/RECIBO_CORRIDA.json",
+    "alcance": "pruebas de funciones y AppTest; consulta por función, no clic nativo"
+  }
+}
